@@ -1,5 +1,5 @@
-const SUPABASE_URL = https://hovtlhwacyxivucbdelz.supabase.co;
-const SUPABASE_KEY = sb_publishable_rdSdVScPHHUwHba7jyve9w_gqQrTrHs ;
+const SUPABASE_URL = 'https://hovtlhwacyxivucbdelz.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_rdSdVScPHHUwHba7jyve9w_gqQrTrHs';
 
 const form = document.querySelector('#login-form');
 const message = document.querySelector('#message');
