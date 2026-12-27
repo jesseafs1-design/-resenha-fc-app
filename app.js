@@ -1,16 +1,88 @@
+const SUPABASE_URL = https://hovtlhwacyxivucbdelz.supabase.co;
+const SUPABASE_KEY = sb_publishable_rdSdVScPHHUwHba7jyve9w_gqQrTrHs ;
+
 const form = document.querySelector('#login-form');
 const message = document.querySelector('#message');
+const registerForm = document.querySelector('#register-form');
+const registerMessage = document.querySelector('#register-message');
 
-form.addEventListener('submit', (event) => {
+const showRegister = document.querySelector('#show-register');
+const showLogin = document.querySelector('#show-login');
+
+const loginPanel = document.querySelector('#login-panel');
+const registerPanel = document.querySelector('#register-panel');
+
+async function iniciarSupabase() {
+  const { createClient } = await import(
+    'https://esm.sh/@supabase/supabase-js@2'
+  );
+
+  return createClient(SUPABASE_URL, SUPABASE_KEY);
+}
+
+showRegister?.addEventListener('click', () => {
+  loginPanel.hidden = true;
+  registerPanel.hidden = false;
+});
+
+showLogin?.addEventListener('click', () => {
+  registerPanel.hidden = true;
+  loginPanel.hidden = false;
+});
+
+registerForm?.addEventListener('submit', async (event) => {
   event.preventDefault();
-  message.textContent = 'A tela está pronta para integração. O login ainda não está conectado a um servidor.';
+
+  registerMessage.textContent = 'Realizando cadastro...';
+
+  try {
+    const supabase = await iniciarSupabase();
+
+    const nome = document.querySelector('#full-name').value.trim();
+    const apelido = document.querySelector('#register-nickname').value.trim();
+    const email = document.querySelector('#email').value.trim();
+    const senha = document.querySelector('#register-password').value;
+    const camisaPreta = Number(document.querySelector('#black-shirt').value);
+    const camisaBranca = Number(document.querySelector('#white-shirt').value);
+    const torcida = document.querySelector('#support').value;
+
+    const { error } = await supabase.auth.signUp({
+      email,
+      password: senha,
+      options: {
+        data: {
+          nome,
+          apelido,
+          camisa_preta: camisaPreta,
+          camisa_branca: camisaBranca,
+          torcida
+        }
+      }
+    });
+
+    if (error) throw error;
+
+    registerMessage.textContent =
+      'Cadastro enviado! Confira seu e-mail para confirmar a conta, se solicitado. Seu perfil ficará pendente de aprovação.';
+
+    registerForm.reset();
+
+  } catch (error) {
+    registerMessage.textContent = 'Erro no cadastro: ' + error.message;
+  }
+});
+
+form?.addEventListener('submit', (event) => {
+  event.preventDefault();
+  message.textContent =
+    'O cadastro está sendo integrado. O login será conectado e testado na próxima etapa.';
 });
 
 document.querySelectorAll('[data-section]').forEach((link) => {
   link.addEventListener('click', (event) => {
     event.preventDefault();
     document.querySelector('#section-message').textContent =
-      `${link.dataset.section}: esta área será ativada nas próximas etapas.`;
+      `${link.dataset.section}: área ainda em desenvolvimento.`;
   });
 });
 
