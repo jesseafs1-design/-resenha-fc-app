@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="pt-BR">
 <head>
@@ -13,22 +14,64 @@
 <body>
   <main class="shell">
     <header class="brand">
-      <img src="assets/escudo-oficial.jpg" alt="Escudo oficial do Resenha Football Club">
+      <img src="assets/escudo-oficial.jpg" alt="Escudo oficial do Resenha FC">
       <p>FUTEBOL · AMIZADE · RESENHA</p>
     </header>
 
     <section class="panel" id="login-panel">
       <h1>Bem-vindo ao Resenha FC</h1>
       <p class="muted">Entre com seu apelido e senha.</p>
+
       <form id="login-form">
         <label for="nickname">Apelido</label>
         <input id="nickname" name="nickname" autocomplete="username" required placeholder="Seu apelido">
+
         <label for="password">Senha</label>
         <input id="password" name="password" type="password" autocomplete="current-password" required placeholder="Sua senha">
+
         <button type="submit">Entrar</button>
       </form>
+
       <p id="message" class="message" role="status" aria-live="polite"></p>
-      <p class="footnote">Prévia inicial: autenticação e cadastro ainda precisam ser conectados ao servidor.</p>
+
+      <button type="button" id="show-register">Criar minha conta</button>
+    </section>
+
+    <section class="panel" id="register-panel" hidden>
+      <h1>Cadastro de jogador</h1>
+      <p class="muted">Preencha seus dados para solicitar acesso.</p>
+
+      <form id="register-form">
+        <label for="full-name">Nome completo</label>
+        <input id="full-name" name="nome" required maxlength="100">
+
+        <label for="register-nickname">Apelido</label>
+        <input id="register-nickname" name="apelido" required maxlength="40">
+
+        <label for="email">E-mail</label>
+        <input id="email" name="email" type="email" required autocomplete="email">
+
+        <label for="register-password">Senha</label>
+        <input id="register-password" name="senha" type="password" minlength="8" required autocomplete="new-password">
+
+        <label for="black-shirt">Número da camisa preta</label>
+        <input id="black-shirt" name="camisa_preta" type="number" min="1" max="99" required>
+
+        <label for="white-shirt">Número da camisa branca</label>
+        <input id="white-shirt" name="camisa_branca" type="number" min="1" max="99" required>
+
+        <label for="support">Torcida</label>
+        <select id="support" name="torcida" required>
+          <option value="">Selecione</option>
+          <option value="Colorado">Colorado</option>
+          <option value="Gremista">Gremista</option>
+        </select>
+
+        <button type="submit">Enviar cadastro</button>
+      </form>
+
+      <p id="register-message" class="message" role="status" aria-live="polite"></p>
+      <button type="button" id="show-login">Voltar ao login</button>
     </section>
 
     <nav class="quick-links" aria-label="Áreas do aplicativo">
@@ -37,9 +80,14 @@
       <a href="#" data-section="Estatísticas">Estatísticas</a>
       <a href="#" data-section="Financeiro">Financeiro</a>
     </nav>
-    <p id="section-message" class="muted center">As áreas serão habilitadas após a implementação do login.</p>
+
+    <p id="section-message" class="muted center">
+      As áreas serão habilitadas após a implementação do login.
+    </p>
+
     <footer>RESENHA FC · APLICATIVO OFICIAL DO TIME</footer>
   </main>
+
   <script src="app.js"></script>
 </body>
 </html>
