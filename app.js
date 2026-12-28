@@ -72,10 +72,47 @@ registerForm?.addEventListener('submit', async (event) => {
   }
 });
 
-form?.addEventListener('submit', (event) => {
+form?.addEventListener('submit', async (event) => {
   event.preventDefault();
-  message.textContent =
-    'O cadastro está sendo integrado. O login será conectado e testado na próxima etapa.';
+
+  message.textContent = 'Verificando acesso...';
+
+  try {
+    const apelido = document.querySelector('#nickname').value.trim();
+    const senha = document.querySelector('#password').value;
+
+    const resposta = await fetch(
+      `${SUPABASE_URL}/functions/v1/login-apelido`,
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': SUPABASE_KEY
+        },
+        body: JSON.stringify({ apelido, senha })
+      }
+    );
+
+    const resultado = await resposta.json();
+
+    if (!resposta.ok) {
+      throw new Error(resultado.error || 'Não foi possível entrar.');
+    }
+
+    const supabase = await iniciarSupabase();
+
+    const { error } = await supabase.auth.setSession({
+      access_token: resultado.access_token,
+      refresh_token: resultado.refresh_token
+    });
+
+    if (error) throw error;
+
+    message.textContent = 'Login realizado com sucesso!';
+
+  } catch (error) {
+    message.textContent = error.message;
+  }
 });
 
 document.querySelectorAll('[data-section]').forEach((link) => {
